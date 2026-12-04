@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15271A">
+<title>Mysore &amp; Coorg · 24–29 Dec 2026</title>
+<style>
+  :root{
+    --forest:#15271A; --forest2:#274A32; --green:#4A7C59; --sage:#7FA07F;
+    --gold:#C9A84C; --gold2:#E8C97A; --cream:#F9F5EE; --cream2:#EFE8D8;
+    --rose:#7A3B4A; --blush:#F5ECF0; --ink:#1C241C; --mut:#5E665E; --line:#E3DCCB;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--cream);line-height:1.5;font-size:16px}
+  .wrap{max-width:620px;margin:0 auto;padding:0 16px 56px}
+  /* header */
+  header{background:var(--forest);color:var(--cream);padding:26px 16px 20px;text-align:center;
+    background-image:radial-gradient(120% 90% at 75% 15%,rgba(201,168,76,.28),transparent 60%)}
+  header .kick{letter-spacing:.22em;font-size:11px;color:var(--gold2);font-weight:700}
+  header h1{font-family:Georgia,"Times New Roman",serif;margin:.25em 0 .1em;font-size:30px;font-weight:700}
+  header .sub{color:var(--gold);font-style:italic;font-family:Georgia,serif;font-size:15px}
+  header .meta{margin-top:10px;font-size:13px;color:#CFE0CF}
+  /* today banner */
+  #today{background:var(--gold);color:var(--forest);text-align:center;font-weight:700;
+    padding:10px 14px;font-size:14px;display:none}
+  /* sticky nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(249,245,238,.96);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 14px;
+    -webkit-overflow-scrolling:touch}
+  nav a{flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:600;color:var(--forest2);
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px}
+  nav a:active{background:var(--cream2)}
+  h2{font-family:Georgia,serif;color:var(--forest);font-size:20px;margin:26px 0 4px}
+  .rule{height:2px;background:var(--gold);border-radius:2px;margin:0 0 12px;width:54px}
+  .lead{color:var(--mut);font-size:14px;margin:0 0 14px}
+  /* day cards */
+  details.day{background:#fff;border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+  details.day>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px}
+  details.day>summary::-webkit-details-marker{display:none}
+  .daynum{flex:0 0 auto;width:40px;height:40px;border-radius:10px;background:var(--forest2);color:var(--gold2);
+    font-family:Georgia,serif;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+  .daynum small{font-size:8px;letter-spacing:.1em;color:#cbd8cb}
+  .daynum b{font-size:17px}
+  .dh{flex:1 1 auto;min-width:0}
+  .dh .dt{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.04em}
+  .dh .tt{font-weight:700;color:var(--forest);font-size:15px}
+  .dh .ss{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chev{flex:0 0 auto;color:var(--sage);transition:transform .2s}
+  details[open] .chev{transform:rotate(90deg)}
+  .body{padding:2px 16px 16px}
+  .stop{padding:11px 0;border-top:1px solid var(--line);display:flex;gap:11px}
+  .stop:first-child{border-top:none}
+  .time{flex:0 0 auto;width:66px;font-size:11px;font-weight:700;color:var(--forest);
+    background:var(--cream2);border-radius:7px;padding:4px 0;text-align:center;height:fit-content}
+  .stxt{flex:1 1 auto;min-width:0}
+  .stxt b{font-size:14px;color:var(--ink)}
+  .stxt p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+  .maps{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;color:var(--green);text-decoration:none}
+  .maps:after{content:" ›"}
+  .note{background:var(--blush);border-left:3px solid var(--rose);border-radius:8px;
+    padding:9px 11px;font-size:12.5px;color:#5a2f3a;margin-top:10px}
+  /* stays & café cards */
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+  .card h3{margin:0;font-size:16px;color:var(--forest)}
+  .card .tag{font-size:12px;color:var(--rose);font-weight:700}
+  .card p{margin:6px 0 0;font-size:13.5px;color:var(--mut)}
+  .list{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin:10px 0}
+  .row{padding:11px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .row:first-child{border-top:none}
+  .row .nm{font-weight:700;font-size:14px;color:var(--ink)}
+  .row .lo{font-size:12px;color:var(--mut)}
+  .baby{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;color:#2f6b43;
+    background:#E7F1E7;border-radius:999px;padding:2px 7px;vertical-align:middle}
+  /* packing checklist */
+  .pack label{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+  .pack label:first-child{border-top:none}
+  .pack input{width:20px;height:20px;accent-color:var(--green);margin-top:1px;flex:0 0 auto}
+  .pack input:checked + span{color:var(--mut);text-decoration:line-through}
+  footer{text-align:center;color:var(--mut);font-size:12px;margin-top:30px}
+  .mini{font-size:11px;color:var(--sage);text-align:center;margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+  <div class="kick">A FAMILY ROAD TRIP</div>
+  <h1>Mysore &amp; Coorg</h1>
+  <div class="sub">the palace city &amp; the coffee hills</div>
+  <div class="meta">24–29 December 2026 · Bengaluru · Mysore · Coorg<br>4 adults · a 14-year-old · a 3-month-old</div>
+</header>
+<div id="today"></div>
+<nav>
+  <a href="#days">Days</a><a href="#stays">Stays</a><a href="#mysore">Mysore cafés</a>
+  <a href="#coorg">Coorg cafés</a><a href="#pack">Packing</a><a href="#tips">Tips</a>
+</nav>
+
+<div class="wrap">
+  <h2 id="days">Day by day</h2><div class="rule"></div>
+  <p class="lead">Tap a day to expand. Each place has an “Open in Maps” link.</p>
+  <div id="daybox"></div>
+
+  <h2 id="stays">Where we stay</h2><div class="rule"></div>
+  <div class="card">
+    <h3>Sandesh The Prince</h3>
+    <div class="tag">Mysore · 24 Dec (1 night)</div>
+    <p>Four-star on Nazarbad Main Road — handy for the palace, the cathedral and the best non-veg kitchens; pool for the evening.</p>
+    <a class="maps" href="https://www.google.com/maps/search/?api=1&query=Sandesh+The+Prince+Mysore" target="_blank" rel="noopener">Open in Maps</a>
+  </div>
+  <div class="card">
+    <h3>Club Mahindra, Coorg</h3>
+    <div class="tag">Madikeri · 25–29 Dec (4 nights)</div>
+    <p>Coffee-estate resort above Madikeri (Galibeedu) — pool, spa, estate walks, kids’ activities and crop-to-cup coffee at Coffee Blossom. ~7 km from town on a winding estate road.</p>
+    <a class="maps" href="https://www.google.com/maps/search/?api=1&query=Club+Mahindra+Madikeri+Coorg" target="_blank" rel="noopener">Open in Maps</a>
+  </div>
+  <div class="note">Confirm a cot and connecting rooms at both hotels; ask Club Mahindra about the estate walk and kids’ activities on arrival.</div>
+
+  <h2 id="mysore">Café shortlist — Mysore</h2><div class="rule"></div>
+  <div class="list" id="mycafe"></div>
+  <p class="lead">Dinner, non-veg: Hotel Hanumanthu (mutton pulao) · Dastarkhwan (biryani, kebabs) · Sri Chamundeshwari Military Hotel. Breakfast: Vinayaka Mylari (benne masala dosa).</p>
+
+  <h2 id="coorg">Café shortlist — Coorg</h2><div class="rule"></div>
+  <div class="list" id="cocafe"></div>
+  <p class="lead">Kodava food: Coorg Cuisine · Taste of Coorg · Raintree · Folksy Food / Abeo’s. Try: pandi curry, akki roti, kadambuttu, bamboo-shoot curry.</p>
+
+  <h2 id="pack">Packing checklist</h2><div class="rule"></div>
+  <p class="lead">Ticks save on this phone.</p>
+  <div class="list pack" id="packbox"></div>
+
+  <h2 id="tips">Quick tips</h2><div class="rule"></div>
+  <div class="card"><p>
+    <b>Weather:</b> Mysore pleasant &amp; dry (~27–29°C). Coorg cool &amp; misty — days ~20–26°C, mornings/nights ~12–16°C.<br><br>
+    <b>Baby:</b> one or two outings a stretch; carrier for bridges &amp; steps; feeds and naps set the drive pace.<br><br>
+    <b>Money:</b> carry ₹6,000–8,000 cash — Madikeri ATMs can be offline at weekends.<br><br>
+    <b>Driving:</b> no night driving near forest edges; keep the baby’s car seat in; fuel up at Kushalnagar/Mysore.<br><br>
+    <b>Dubare:</b> go for the morning session (~9–11); river crossing depends on water level.
+  </p></div>
+
+  <footer>Private family itinerary · prepared Dec 2026<br>
+  <span class="mini">Verify entry fees, timings &amp; the Dubare crossing closer to travel.</span></footer>
+</div>
+
+<script>
+const maps = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+
+const DAYS = [
+ {n:1,date:"Thu 24 Dec",dstr:"2026-12-24",title:"Bengaluru → Mysore",sub:"Drive, palace, Christmas Eve cathedral",
+  stops:[
+   {t:"6:45 AM",h:"Depart Bengaluru",p:"~150 km on the Mysore Expressway, 3–3.5 hr."},
+   {t:"8:30 AM",h:"Breakfast on the road",p:"Maddur vada at Maddur Tiffanys, or Kamat Lokaruchi.",m:"Maddur Tiffanys Maddur"},
+   {t:"11:30 AM",h:"Check in — Sandesh The Prince",p:"Nazarbad Main Road; settle in, early lunch.",m:"Sandesh The Prince Mysore"},
+   {t:"2:30 PM",h:"Mysore Palace",p:"Pram-friendly grounds; ~1.5–2 hr. Entry ~₹100.",m:"Mysore Palace"},
+   {t:"5:30 PM",h:"St. Philomena’s Cathedral",p:"Lit up and special on Christmas Eve.",m:"St Philomena Cathedral Mysore"},
+   {t:"8:00 PM",h:"Dinner — Hotel Hanumanthu",p:"Mutton pulao, minutes from the hotel.",m:"Hotel Hanumanthu Nazarbad Mysore"}],
+  note:"Palace illumination runs Sundays &amp; govt holidays, 7–7:45 pm; the 24th is a Thursday — check locally."},
+ {n:2,date:"Fri 25 Dec",dstr:"2026-12-25",title:"Mysore → Coorg",sub:"Christmas morning, a monastery stop",
+  stops:[
+   {t:"8:30 AM",h:"Breakfast",p:"Hotel, or Vinayaka Mylari for benne masala dosa.",m:"Vinayaka Mylari Mysore"},
+   {t:"10:00 AM",h:"Optional — Mysore Zoo",p:"One of India’s best; good for the teen. Closed Tuesdays.",m:"Mysore Zoo"},
+   {t:"11:00 AM",h:"Drive to Coorg",p:"~120 km via Hunsur, ~3 hr."},
+   {t:"1:30 PM",h:"Lunch & Golden Temple",p:"Namdroling Monastery, Bylakuppe — vast, calm. Modest dress.",m:"Namdroling Monastery Bylakuppe"},
+   {t:"4:30 PM",h:"Check in — Club Mahindra",p:"Galibeedu, above Madikeri. Unwind.",m:"Club Mahindra Madikeri Coorg"},
+   {t:"8:00 PM",h:"Dinner at the resort",p:"Coffee Blossom — Coorgi thali, estate coffee."}],
+  note:"The estate road up to the resort is narrow — plan to arrive before dark."},
+ {n:3,date:"Sat 26 Dec",dstr:"2026-12-26",title:"Madikeri & the waterfalls",sub:"Abbey Falls, the fort, a valley sunset",
+  stops:[
+   {t:"7:30 AM",h:"Estate morning walk (optional)",p:"Misty coffee rows at dawn."},
+   {t:"9:30 AM",h:"Abbey Falls",p:"Short, pram-friendly walk; go early.",m:"Abbey Falls Madikeri"},
+   {t:"12:30 PM",h:"Lunch — Coorg Cuisine",p:"Pandi curry, kadambuttu, akki roti.",m:"Coorg Cuisine restaurant Madikeri"},
+   {t:"3:00 PM",h:"Madikeri Fort & Omkareshwara",p:"Easy, flat wandering in town.",m:"Madikeri Fort"},
+   {t:"5:30 PM",h:"Raja’s Seat",p:"Sunset over the hills; arrive by 5:15.",m:"Raja's Seat Madikeri"},
+   {t:"Evening",h:"Coffee",p:"Coffee Blossom at the resort, or Big Cup in town."}]},
+ {n:4,date:"Sun 27 Dec",dstr:"2026-12-27",title:"Dubare & the river",sub:"Elephants by the Cauvery, a river island",
+  stops:[
+   {t:"8:30 AM",h:"Dubare Elephant Camp",p:"Morning interaction; cross by coracle. ~1 hr from resort.",m:"Dubare Elephant Camp"},
+   {t:"12:00 PM",h:"Nisargadhama",p:"Bamboo river island with deer — shaded, baby-friendly.",m:"Nisargadhama Kushalnagar"},
+   {t:"1:30 PM",h:"Lunch",p:"Kushalnagar — Coorg Cuisine / East End."},
+   {t:"4:00 PM",h:"Coffee & cake",p:"Beans N Brews or Big Cup."},
+   {t:"Evening",h:"Resort time",p:"Pool, spa, early dinner."}]},
+ {n:5,date:"Mon 28 Dec",dstr:"2026-12-28",title:"Coffee estates & slow time",sub:"Estate walk, a jeep view, shopping",
+  stops:[
+   {t:"Morning",h:"Coffee-estate walk",p:"Resort-arranged — cultivation to cup."},
+   {t:"Midday",h:"Mandalpatti jeep (optional)",p:"Ridgetop views; bumpy — skip with the baby.",m:"Mandalpatti viewpoint Coorg"},
+   {t:"Afternoon",h:"Shopping",p:"Coffee, spices, chocolate at Choci Coorg.",m:"Choci Coorg by Hillock Madikeri"},
+   {t:"8:00 PM",h:"Farewell dinner",p:"Raintree (heritage Kodava) or the resort.",m:"Raintree restaurant Madikeri"}]},
+ {n:6,date:"Tue 29 Dec",dstr:"2026-12-29",title:"Coorg → Bengaluru",sub:"The long, scenic road home",
+  stops:[
+   {t:"9:00 AM",h:"Check out",p:"Buy coffee &amp; spices before you leave."},
+   {t:"9:30 AM",h:"Drive home",p:"Kushalnagar → Mysore road → Bengaluru; ~250 km, 5–6 hr."},
+   {t:"1:00 PM",h:"Lunch en route",p:"Kamat Lokaruchi or Maddur Tiffanys.",m:"Kamat Lokaruchi Ramanagara"},
+   {t:"5:30 PM",h:"Home",p:"~5–6 pm depending on traffic."}],
+  note:"Keep coffee &amp; chocolate out of the hot boot; the baby’s feeds &amp; naps set the real pace."}
+];
+
+const MYCAFE=[
+ ["The Old House","Chamarajapuram — Italian, gelato, estate coffee",true],
+ ["SAPA Sourdough & Pastry","Vijayanagar — sourdough & pastries",false],
+ ["Roy’s Cafe","Jayalakshmipuram — old house, open-air",true],
+ ["Malgudi Coffee Shop","near Green Hotel — filter coffee, apple pie",true],
+ ["Café Unplugged","at Sandesh The Prince — your hotel",true],
+ ["Levan Bakery","Mysore — French-style bakes",false],
+ ["Big Cup Cafe","Gokulam — specialty coffee",false],
+ ["Depth N Green","relaxed veg cafe",false]];
+const COCAFE=[
+ ["Coffee Blossom","at Club Mahindra — crop-to-cup",true],
+ ["Big Cup Cafe","Mysore–Madikeri Rd — a great first stop",true],
+ ["Beans N Brews","near Madikeri market — can get busy",false],
+ ["Kimberly Coorg","Madikeri town — cafe & lunch",false],
+ ["Choci Coorg","Madikeri — home-made chocolate",false]];
+const PACK=["Light layers + a warm layer (Coorg mornings/evenings)","Closed walking shoes","Compact umbrella / poncho",
+ "Sunscreen & sunglasses","Baby: carrier, extra layers, feeding kit","Cot/connecting rooms confirmed with hotels",
+ "Chargers + power bank","Cash ₹6,000–8,000","Motion-sickness remedy (hairpin bends)","Camera / phone storage free",
+ "Space for coffee & spices on the way back","Paediatrician check before travel"];
+
+// render days
+const db=document.getElementById("daybox");
+DAYS.forEach(d=>{
+  const stops=d.stops.map(s=>`<div class="stop"><div class="time">${s.t}</div><div class="stxt">
+    <b>${s.h}</b><p>${s.p}</p>${s.m?`<a class="maps" target="_blank" rel="noopener" href="${maps(s.m)}">Open in Maps</a>`:""}
+    </div></div>`).join("");
+  const note=d.note?`<div class="note">${d.note}</div>`:"";
+  db.insertAdjacentHTML("beforeend",
+   `<details class="day" data-d="${d.dstr}"><summary>
+      <div class="daynum"><small>DAY</small><b>${d.n}</b></div>
+      <div class="dh"><div class="dt">${d.date.toUpperCase()}</div><div class="tt">${d.title}</div><div class="ss">${d.sub}</div></div>
+      <div class="chev">▸</div></summary>
+      <div class="body">${stops}${note}</div></details>`);
+});
+// render cafés
+const cafeRow=(a)=>`<div class="row"><div><div class="nm">${a[0]}${a[2]?'<span class="baby">baby-easy</span>':''}</div>
+  <div class="lo">${a[1]}</div></div><a class="maps" target="_blank" rel="noopener" href="${maps(a[0]+' '+(a[1].split('—')[0]))}">Maps</a></div>`;
+document.getElementById("mycafe").innerHTML=MYCAFE.map(cafeRow).join("");
+document.getElementById("cocafe").innerHTML=COCAFE.map(cafeRow).join("");
+// packing with localStorage
+const pb=document.getElementById("packbox");
+let saved={};try{saved=JSON.parse(localStorage.getItem("mc_pack")||"{}")}catch(e){}
+PACK.forEach((item,i)=>{
+  const id="p"+i,chk=saved[id]?"checked":"";
+  pb.insertAdjacentHTML("beforeend",`<label><input type="checkbox" id="${id}" ${chk}><span>${item}</span></label>`);
+});
+pb.addEventListener("change",e=>{
+  if(e.target.type!=="checkbox")return;
+  saved[e.target.id]=e.target.checked;
+  try{localStorage.setItem("mc_pack",JSON.stringify(saved))}catch(e){}
+});
+// today banner + auto-open today's day
+(function(){
+  const now=new Date(),ist=new Date(now.toLocaleString("en-US",{timeZone:"Asia/Kolkata"}));
+  const iso=ist.toISOString().slice(0,10),start=new Date("2026-12-24"),t=new Date(iso);
+  const el=document.getElementById("today");
+  const match=DAYS.find(d=>d.dstr===iso);
+  if(match){el.style.display="block";el.textContent="● Today — Day "+match.n+": "+match.title;
+    const node=document.querySelector(`details.day[data-d="${iso}"]`);if(node)node.open=true;}
+  else if(t<start){const days=Math.ceil((start-t)/864e5);
+    el.style.display="block";el.textContent="✈ "+days+" day"+(days>1?"s":"")+" to go!";}
+})();
+</script>
+</body>
+</html>
